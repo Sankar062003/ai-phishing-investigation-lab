@@ -1,33 +1,47 @@
-# Phishing Investigation Report
-Generated: 2026-10-13 02:58
-Email file: sample_phish.eml
+### SOC Incident Investigation Report
 
-## Verdict (decided by code): Phishing
-- Confidence: High
-- MITRE ATT&CK: T1566.002 Spearphishing Link
+**Incident Summary:**
+A phishing email impersonating the "Microsoft Account Team" was sent to a student user (`sankar@student-college.example`). The email attempts to induce panic by claiming unusual sign-in activity and threatening account suspension within 24 hours unless the user clicks a credential-harvesting link.
 
-## Email details
-- Subject: URGENT: Your account will be suspended in 24 hours
-- From: Microsoft Account Team <security@micr0soft-support.example>
-- Reply-To: helpdesk@free-mail-collect.example
-- Links: ['http://secure-login.micr0soft-support.example/verify?user=sankar']
+---
 
-## Red flags found by code
-- Sender domain (micr0soft-support.example) does not match Reply-To domain (free-mail-collect.example)
-- Sender domain (micr0soft-support.example) has a digit between letters, possible lookalike spelling
-- Urgency or threat words found: ['urgent', 'suspended', 'verify', 'within 24 hours']
-- Link uses unencrypted HTTP: http://secure-login.micr0soft-support.example/verify?user=sankar
+### Analysis Findings
 
-## AI analyst notes (unverified, review before acting)
-Summary: The verdict makes sense due to the presence of red flags such as a mismatch between the sender and reply-to domains, a suspicious sender domain with a digit between letters, and the use of unencrypted HTTP links. Additionally, the email's urgent tone and threat words further indicate a phishing attempt.
+1. **Sender Analysis:**
+   * **Header From:** `"Microsoft Account Team" <security@micr0soft-support.example>`
+   * **Reply-To:** `helpdesk@free-mail-collect.example`
+   * **Discrepancy:** The domain uses typosquatting (`micr0soft-support.example` with a zero instead of an 'o') and the `Reply-To` address points to a generic free webmail/external collection domain (`free-mail-collect.example`), which strongly indicates spoofing and malicious intent.
 
-Could this be legitimate?: The email's unusual formatting and the use of a generic greeting ("Dear Customer") could be indicative of a legitimate security notification from Microsoft, but the presence of red flags suggests otherwise.
+2. **Content Analysis:**
+   * **Subject:** `URGENT: Your account will be suspended in 24 hours`
+   * **Tactics:** Uses fear, urgency, and authoritative impersonation (social engineering) to force immediate action.
 
-Next investigation steps:
+3. **URL / Indicator Analysis:**
+   * **Phishing Link:** `http[:]//secure-login[.]micr0soft-support[.]example/verify?user=sankar`
+   * **Domain Registration:** The domain `micr0soft-support.example` is associated with typosquatting/lookalike infrastructure typical of credential harvesting campaigns.
 
-1. Check the domain age of 'micr0soft-support.example' to determine if it is a legitimate domain or a lookalike.
-2. Investigate the reputation of the URL 'http://secure-login.micr0soft-support.example/verify?user=sankar' to determine if it is a secure and trusted link.
-3. Review the user's sign-in activity to see if there are any other suspicious signs of phishing or account compromise.
+---
 
-## Analyst decision
-[Pending human validation]
+### Verdict & Mitigation
+* **Verdict:** Malicious (Phishing)
+* **MITRE ATT&CK ID:** T1566.002 (Phishing: Spearphishing Link)
+
+---
+
+```json
+{
+  "verdict": "malicious",
+  "mitre_id": "T1566.002",
+  "defanged_domains": [
+    "micr0soft-support[.]example",
+    "free-mail-collect[.]example"
+  ],
+  "defanged_urls": [
+    "http://secure-login[.]micr0soft-support[.]example/verify?user=sankar"
+  ],
+  "sender_addresses": [
+    "security@micr0soft-support[.]example",
+    "helpdesk@free-mail-collect[.]example"
+  ]
+}
+```

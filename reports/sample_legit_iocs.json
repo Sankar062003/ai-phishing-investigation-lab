@@ -1,0 +1,13 @@
+{
+  "verdict": "benign",
+  "mitre_id": "N/A",
+  "defanged_domains": [
+    "student[.]college[.]example"
+  ],
+  "defanged_urls": [
+    "https://library[.]student-college[.]example/account"
+  ],
+  "sender_addresses": [
+    "noreply@student-college[.]example"
+  ]
+}

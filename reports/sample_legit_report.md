@@ -1,30 +1,28 @@
-# Phishing Investigation Report
-Generated: 2026-10-13 02:57
-Email file: sample_legit.eml
+### SOC Investigation Report
 
-## Verdict (decided by code): Likely legitimate
-- Confidence: Low risk
-- MITRE ATT&CK: None
+**Incident Summary:**
+A routine library book return reminder email was received by user `sankar@student-college.example` from `noreply@student-college.example`. The email prompts the user to log in and renew their library book via a provided link (`https://library.student-college.example/account`).
 
-## Email details
-- Subject: Library book due on Friday
-- From: Campus Library <noreply@student-college.example>
-- Reply-To: noreply@student-college.example
-- Links: ['https://library.student-college.example/account']
+**Analysis:**
+- **Sender Analysis:** The sender domain `student-college.example` is an example/reserved domain often used in documentation or testing scenarios, and the WHOIS lookup indicates it is unregistered/inactive.
+- **Link Analysis:** The URL points to `library.student-college.example/account`, which sits on the same unroutable/example domain structure. 
+- **Intent:** Standard informational tone mimicking an internal library service notification (benign or simulation). No indicators of malware, credential harvesting payloads, or malicious redirects are present within the text, and the infrastructure points to a standard placeholder domain.
 
-## Red flags found by code
-- None
+**Verdict:** 
+Benign / False Positive (Likely an internal simulation or test notification using example domains).
 
-## AI analyst notes (unverified, review before acting)
-Summary: The verdict is likely legitimate due to the clear and concise email body, which provides a specific deadline and a direct link to renew the book. The lack of suspicious keywords or attachments also contributes to the low risk assessment.
-
-Could this be legitimate?: The email appears to be a genuine reminder from the campus library, with a clear subject line and a direct link to the library account, suggesting that the sender is a legitimate institution.
-
-Next investigation steps:
-
-1. Verify the domain age of student-college.example to ensure it is a legitimate educational institution.
-2. Check the reputation of the URL https://library.student-college.example/account to ensure it is a secure and trustworthy link.
-3. Review the user's sign-in activity to confirm that they have a valid library account and have not been flagged for suspicious behavior.
-
-## Analyst decision
-[Pending human validation]
+```json
+{
+  "verdict": "benign",
+  "mitre_id": "N/A",
+  "defanged_domains": [
+    "student[.]college[.]example"
+  ],
+  "defanged_urls": [
+    "https://library[.]student-college[.]example/account"
+  ],
+  "sender_addresses": [
+    "noreply@student-college[.]example"
+  ]
+}
+```

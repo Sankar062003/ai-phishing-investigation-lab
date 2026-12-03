@@ -1,0 +1,15 @@
+{
+  "verdict": "malicious",
+  "mitre_id": "T1566.002",
+  "defanged_domains": [
+    "micr0soft-support[.]example",
+    "free-mail-collect[.]example"
+  ],
+  "defanged_urls": [
+    "http://secure-login[.]micr0soft-support[.]example/verify?user=sankar"
+  ],
+  "sender_addresses": [
+    "security@micr0soft-support[.]example",
+    "helpdesk@free-mail-collect[.]example"
+  ]
+}
